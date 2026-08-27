@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Plantéa Collège</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+    <!-- =========================
+         EN-TÊTE
+    ========================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🎓
+            </div>
+
+            <div>
+                <h1>Plantéa Collège</h1>
+
+                <p>
+                    Ton collège, organisé simplement.
+                </p>
+            </div>
+
+        </div>
+
+        <button
+            class="profile-button"
+            id="profileButton"
+            aria-label="Ouvrir mon profil"
+        >
+            👤
+        </button>
+
+    </header>
+
+
+    <!-- =========================
+         CONTENU
+    ========================== -->
+
+    <main>
+
+        <!-- =========================
+             ACCUEIL
+        ========================== -->
+
+        <section
+            id="home"
+            class="page active"
+        >
+
+            <div class="welcome">
+
+                <p class="eyebrow">
+                    BIENVENUE 👋
+                </p>
+
+                <h2>
+                    Bonjour !
+                </h2>
+
+                <p>
+                    Voici ton espace pour organiser
+                    ta vie au collège.
+                </p>
+
+            </div>
+
+
+            <div class="glass-card next-class">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="card-label">
+                            PROCHAIN COURS
+                        </span>
+
+                        <h3 id="nextClassName">
+                            Aucun cours
+                        </h3>
+                    </div>
+
+                    <div
+                        class="subject-icon"
+                        id="nextClassIcon"
+                    >
+                        📚
+                    </div>
+
+                </div>
+
+                <div class="class-info">
+
+                    <div>
+                        <span>🕐 Heure</span>
+                        <strong id="nextClassTime">--</strong>
+                    </div>
+
+                    <div>
+                        <span>📍 Salle</span>
+                        <strong id="nextClassRoom">--</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="glass-card stat-card">
+                    <span>📊</span>
+                    <p>Moyenne</p>
+                    <strong id="average">--</strong>
+                </div>
+
+                <div class="glass-card stat-card">
+                    <span>📚</span>
+                    <p>Devoirs</p>
+                    <strong id="homeworkCount">0</strong>
+                </div>
+
+                <div class="glass-card stat-card">
+                    <span>🔔</span>
+                    <p>Rappels</p>
+                    <strong id="reminderCount">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- RACCOURCIS -->
+
+            <div class="section-title">
+
+                <div>
+                    <span class="card-label">
+                        RAPIDES
+                    </span>
+
+                    <h3>
+                        Mon organisation
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+                <button
+                    class="quick-action glass-card"
+                    data-page="bag"
+                >
+                    <span>🎒</span>
+                    <strong>Mon sac</strong>
+                    <small>Pour demain</small>
+                </button>
+
+                <button
+                    class="quick-action glass-card"
+                    data-page="reading"
+                >
+                    <span>📖</span>
+                    <strong>Mes lectures</strong>
+                    <small>Suivre mes livres</small>
+                </button>
+
+            </div>
+
+
+            <!-- À NE PAS OUBLIER -->
+
+            <div class="section-title">
+
+                <div>
+                    <span class="card-label">
+                        À VENIR
+                    </span>
+
+                    <h3>
+                        À ne pas oublier
+                    </h3>
+                </div>
+
+            </div>
+
+            <div
+                id="todayList"
+                class="list-container"
+            >
+
+                <div class="empty-state">
+                    <span>✨</span>
+
+                    <p>
+                        Tout est tranquille pour le moment.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             EMPLOI DU TEMPS
+        ========================== -->
+
+        <section
+            id="schedule"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span class="eyebrow">
+                    📅 ORGANISATION
+                </span>
+
+                <h2>
+                    Emploi du temps
+                </h2>
+
+                <p>
+                    Retrouve tous tes cours de la semaine.
+                </p>
+
+            </div>
+
+
+            <div class="page-action">
+                <button
+                    class="primary-button"
+                    id="addClassButton"
+                >
+                    + Ajouter un cours
+                </button>
+            </div>
+
+
+            <div
+                class="glass-card form-card"
+                id="classFormCard"
+                style="display:none;"
+            >
+
+                <h3>
+                    Ajouter un cours
+                </h3>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Jour</label>
+
+                        <select id="classDay">
+                            <option value="Lundi">Lundi</option>
+                            <option value="Mardi">Mardi</option>
+                            <option value="Mercredi">Mercredi</option>
+                            <option value="Jeudi">Jeudi</option>
+                            <option value="Vendredi">Vendredi</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Matière</label>
+
+                        <input
+                            type="text"
+                            id="classSubject"
+                            placeholder="Ex : Mathématiques"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Professeur</label>
+
+                        <input
+                            type="text"
+                            id="classTeacher"
+                            placeholder="Ex : Mme Martin"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Salle</label>
+
+                        <input
+                            type="text"
+                            id="classRoom"
+                            placeholder="Ex : B12"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Début</label>
+
+                        <input
+                            type="time"
+                            id="classStart"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Fin</label>
+
+                        <input
+                            type="time"
+                            id="classEnd"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <button
+                        class="primary-button"
+                        id="saveClassButton"
+                    >
+                        Ajouter le cours
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="cancelClassButton"
+                    >
+                        Annuler
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="scheduleGrid"
+                class="schedule-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- =========================
+             NOTES
+        ========================== -->
+
+        <section
+            id="grades"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span class="eyebrow">
+                    📊 SCOLARITÉ
+                </span>
+
+                <h2>
+                    Mes notes
+                </h2>
+
+                <p>
+                    Suis tes résultats et vois tes progrès.
+                </p>
+
+            </div>
+
+
+            <div class="glass-card average-card">
+
+                <span class="card-label">
+                    MOYENNE GÉNÉRALE
+                </span>
+
+                <div
+                    class="big-average"
+                    id="bigAverage"
+                >
+                    --
+                </div>
+
+                <p id="averageMessage">
+                    Ajoute tes premières notes pour commencer.
+                </p>
+
+            </div>
+
+
+            <div class="glass-card form-card">
+
+                <span class="card-label">
+                    NOUVELLE NOTE
+                </span>
+
+                <h3>
+                    Ajouter une note ✏️
+                </h3>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Matière</label>
+
+                        <input
+                            id="gradeSubject"
+                            type="text"
+                            placeholder="Ex : Mathématiques"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Note obtenue</label>
+
+                        <input
+                            id="gradeValue"
+                            type="number"
+                            min="0"
+                            max="20"
+                            step="0.25"
+                            placeholder="Ex : 15"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Coefficient</label>
+
+                        <input
+                            id="gradeCoefficient"
+                            type="number"
+                            min="0.1"
+                            step="0.1"
+                            value="1"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Date</label>
+
+                        <input
+                            id="gradeDate"
+                            type="date"
+                        >
+                    </div>
+
+                </div>
+
+                <button
+                    id="addGradeButton"
+                    class="primary-button"
+                >
+                    + Ajouter la note
+                </button>
+
+            </div>
+
+
+            <div class="glass-card chart-card">
+
+                <div class="section-title">
+
+                    <div>
+                        <span class="card-label">
+                            ÉVOLUTION
+                        </span>
+
+                        <h3>
+                            Ta progression 📈
+                        </h3>
+                    </div>
+
+                </div>
+
+                <div
+                    id="gradeChart"
+                    class="grade-chart"
+                ></div>
+
+            </div>
+
+
+            <div class="glass-card">
+
+                <div class="section-title inner-title">
+
+                    <div>
+                        <span class="card-label">
+                            MATIÈRES
+                        </span>
+
+                        <h3>
+                            Mes moyennes
+                        </h3>
+                    </div>
+
+                </div>
+
+                <div
+                    id="subjectsList"
+                    class="subjects-list"
+                ></div>
+
+            </div>
+
+
+            <div class="glass-card history-card">
+
+                <div class="section-title">
+
+                    <div>
+                        <span class="card-label">
+                            HISTORIQUE
+                        </span>
+
+                        <h3>
+                            Toutes mes notes
+                        </h3>
+                    </div>
+
+                </div>
+
+                <div id="gradesList"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             DEVOIRS
+        ========================== -->
+
+        <section
+            id="homework"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span class="eyebrow">
+                    📚 TRAVAIL
+                </span>
+
+                <h2>
+                    Mes devoirs
+                </h2>
+
+                <p>
+                    Organise ton travail et ne rate plus aucune échéance.
+                </p>
+
+            </div>
+
+
+            <div class="glass-card form-card">
+
+                <span class="card-label">
+                    NOUVEAU DEVOIR
+                </span>
+
+                <h3>
+                    Ajouter un devoir ✏️
+                </h3>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Matière</label>
+
+                        <input
+                            type="text"
+                            id="homeworkSubject"
+                            placeholder="Ex : Français"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Devoir</label>
+
+                        <input
+                            type="text"
+                            id="homeworkTitle"
+                            placeholder="Ex : Lire les pages 20 à 35"
+                        >
+                    </div>
+
+                    <div>
+                        <label>À rendre le</label>
+
+                        <input
+                            type="date"
+                            id="homeworkDate"
+                        >
+                    </div>
+
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="addHomeworkButton"
+                >
+                    + Ajouter le devoir
+                </button>
+
+            </div>
+
+
+            <!-- CALENDRIER -->
+
+            <div class="glass-card homework-calendar">
+
+                <div class="calendar-header">
+
+                    <div>
+                        <span class="card-label">
+                            CALENDRIER
+                        </span>
+
+                        <h3 id="calendarMonth">
+                            Août 2026
+                        </h3>
+                    </div>
+
+                    <div class="calendar-navigation">
+
+                        <button
+                            id="previousMonth"
+                            class="calendar-nav-button"
+                        >
+                            ‹
+                        </button>
+
+                        <button
+                            id="todayMonth"
+                            class="calendar-today-button"
+                        >
+                            Aujourd'hui
+                        </button>
+
+                        <button
+                            id="nextMonth"
+                            class="calendar-nav-button"
+                        >
+                            ›
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="calendar-weekdays">
+
+                    <div>Lun</div>
+                    <div>Mar</div>
+                    <div>Mer</div>
+                    <div>Jeu</div>
+                    <div>Ven</div>
+                    <div>Sam</div>
+                    <div>Dim</div>
+
+                </div>
+
+
+                <div
+                    id="homeworkCalendar"
+                    class="homework-calendar-grid"
+                ></div>
+
+
+                <div
+                    id="calendarHomeworkDetails"
+                    class="calendar-homework-details"
+                    style="display:none;"
+                ></div>
+
+            </div>
+
+
+            <div class="section-title">
+
+                <div>
+                    <span class="card-label">
+                        À FAIRE
+                    </span>
+
+                    <h3>
+                        Mes devoirs 📚
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div
+                id="homeworkList"
+                class="homework-list"
+            ></div>
+
+        </section>
+
+
+        <!-- =========================
+             RAPPELS
+        ========================== -->
+
+        <section
+            id="reminders"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span class="eyebrow">
+                    🔔 ORGANISATION
+                </span>
+
+                <h2>
+                    Mes rappels
+                </h2>
+
+                <p>
+                    Ne laisse plus jamais un devoir
+                    passer à la trappe.
+                </p>
+
+            </div>
+
+
+            <div class="glass-card add-reminder-card">
+
+                <h3>
+                    Ajouter un rappel
+                </h3>
+
+                <div class="form-row">
+
+                    <input
+                        type="text"
+                        id="reminderInput"
+                        placeholder="Ex : Réviser les fractions"
+                    >
+
+                    <button
+                        class="primary-button"
+                        id="addReminderButton"
+                    >
+                        Ajouter
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="remindersList"
+                class="reminders-list"
+            ></div>
+
+        </section>
+
+
+        <!-- =========================
+             🎒 MON SAC
+        ========================== -->
+
+        <section
+            id="bag"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span class="eyebrow">
+                    🎒 ORGANISATION
+                </span>
+
+                <h2>
+                    Mon sac
+                </h2>
+
+                <p>
+                    Voici ce que tu dois penser à mettre
+                    dans ton sac pour demain.
+                </p>
+
+            </div>
+
+
+            <div class="glass-card bag-hero">
+
+                <div class="bag-hero-icon">
+                    🎒
+                </div>
+
+                <div>
+
+                    <span class="card-label">
+                        POUR DEMAIN
+                    </span>
+
+                    <h3 id="bagTomorrowTitle">
+                        Prépare ton sac
+                    </h3>
+
+                    <p id="bagTomorrowDate">
+                        --
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="glass-card bag-card">
+
+                <div class="section-title">
+
+                    <div>
+                        <span class="card-label">
+                            COURS DE DEMAIN
+                        </span>
+
+                        <h3>
+                            Ce qu'il faut prendre 📚
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="bagClasses"
+                    class="bag-list"
+                ></div>
+
+            </div>
+
+
+            <div class="glass-card bag-card">
+
+                <div class="section-title">
+
+                    <div>
+                        <span class="card-label">
+                            À NE PAS OUBLIER
+                        </span>
+
+                        <h3>
+                            Devoirs de demain ✏️
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="bagHomework"
+                    class="bag-list"
+                ></div>
+
+            </div>
+
+
+            <div class="glass-card bag-card">
+
+                <div class="section-title">
+
+                    <div>
+                        <span class="card-label">
+                            CHECKLIST
+                        </span>
+
+                        <h3>
+                            Mon sac est prêt ?
+                        </h3>
+                    </div>
+
+                </div>
+
+
+                <div class="bag-checklist">
+
+                    <label class="check-item">
+
+                        <input
+                            type="checkbox"
+                            id="bagSchoolBag"
+                        >
+
+                        <span>
+                            🎒 Sac préparé
+                        </span>
+
+                    </label>
+
+
+                    <label class="check-item">
+
+                        <input
+                            type="checkbox"
+                            id="bagAgenda"
+                        >
+
+                        <span>
+                            📓 Agenda
+                        </span>
+
+                    </label>
+
+
+                    <label class="check-item">
+
+                        <input
+                            type="checkbox"
+                            id="bagPencil"
+                        >
+
+                        <span>
+                            ✏️ Trousse
+                        </span>
+
+                    </label>
+
+
+                    <label class="check-item">
+
+                        <input
+                            type="checkbox"
+                            id="bagWater"
+                        >
+
+                        <span>
+                            💧 Gourde
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             📖 LECTURES
+        ========================== -->
+
+        <section
+            id="reading"
+            class="page"
+        >
+
+            <div class="page-title">
+
+                <span class="eyebrow">
+                    📖 FRANÇAIS
+                </span>
+
+                <h2>
+                    Mes lectures
+                </h2>
+
+                <p>
+                    Suis ton avancée et atteins ton objectif
+                    de lecture chaque jour.
+                </p>
+
+            </div>
+
+
+            <!-- AJOUTER UN LIVRE -->
+
+            <div class="glass-card form-card">
+
+                <span class="card-label">
+                    NOUVELLE LECTURE
+                </span>
+
+                <h3>
+                    Ajouter un livre 📚
+                </h3>
+
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>
+                            Titre du livre
+                        </label>
+
+                        <input
+                            type="text"
+                            id="readingTitle"
+                            placeholder="Ex : L'Avare"
+                        >
+                    </div>
+
+
+                    <div>
+                        <label>
+                            Auteur
+                        </label>
+
+                        <input
+                            type="text"
+                            id="readingAuthor"
+                            placeholder="Ex : Molière"
+                        >
+                    </div>
+
+
+                    <div>
+                        <label>
+                            Nombre total de pages
+                        </label>
+
+                        <input
+                            type="number"
+                            id="readingTotalPages"
+                            min="1"
+                            placeholder="Ex : 150"
+                        >
+                    </div>
+
+
+                    <div>
+                        <label>
+                            Pages déjà lues
+                        </label>
+
+                        <input
+                            type="number"
+                            id="readingPagesRead"
+                            min="0"
+                            value="0"
+                        >
+                    </div>
+
+
+                    <div>
+                        <label>
+                            Début de la lecture
+                        </label>
+
+                        <input
+                            type="date"
+                            id="readingStartDate"
+                        >
+                    </div>
+
+
+                    <div>
+                        <label>
+                            Date à laquelle finir
+                        </label>
+
+                        <input
+                            type="date"
+                            id="readingDeadline"
+                        >
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary-button"
+                    id="addReadingButton"
+                >
+                    + Ajouter la lecture
+                </button>
+
+            </div>
+
+
+            <!-- OBJECTIF DU JOUR -->
+
+            <div class="glass-card reading-goal-card">
+
+                <div class="reading-goal-icon">
+                    🎯
+                </div>
+
+                <div class="reading-goal-content">
+
+                    <span class="card-label">
+                        OBJECTIF DU JOUR
+                    </span>
+
+                    <h3 id="readingDailyGoal">
+                        -- pages
+                    </h3>
+
+                    <p id="readingGoalMessage">
+                        Ajoute une lecture pour commencer.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LIVRES -->
+
+            <div class="section-title">
+
+                <div>
+                    <span class="card-label">
+                        MES LIVRES
+                    </span>
+
+                    <h3>
+                        Mes lectures en cours 📖
+                    </h3>
+                </div>
+
+            </div>
+
+
+            <div
+                id="readingList"
+                class="reading-list"
+            ></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <nav class="bottom-nav">
+
+        <button
+            class="nav-button active"
+            data-page="home"
+        >
+            <span>🏠</span>
+            <small>Accueil</small>
+        </button>
+
+        <button
+            class="nav-button"
+            data-page="schedule"
+        >
+            <span>📅</span>
+            <small>Planning</small>
+        </button>
+
+        <button
+            class="nav-button"
+            data-page="grades"
+        >
+            <span>📊</span>
+            <small>Notes</small>
+        </button>
+
+        <button
+            class="nav-button"
+            data-page="homework"
+        >
+            <span>📚</span>
+            <small>Devoirs</small>
+        </button>
+
+        <button
+            class="nav-button"
+            data-page="bag"
+        >
+            <span>🎒</span>
+            <small>Sac</small>
+        </button>
+
+        <button
+            class="nav-button"
+            data-page="reading"
+        >
+            <span>📖</span>
+            <small>Lectures</small>
+        </button>
+
+        <button
+            class="nav-button"
+            data-page="reminders"
+        >
+            <span>🔔</span>
+            <small>Rappels</small>
+        </button>
+
+    </nav>
+
+
+    <!-- =========================
+         PROFIL
+    ========================== -->
+
+    <div
+        id="profileModal"
+        class="profile-modal"
+        style="display:none;"
+    >
+
+        <div
+            id="profileModalOverlay"
+            class="profile-modal-overlay"
+        ></div>
+
+        <div class="profile-modal-content">
+
+            <div class="profile-modal-header">
+
+                <div>
+
+                    <span class="card-label">
+                        MON ESPACE
+                    </span>
+
+                    <h2>
+                        Mon profil 👤
+                    </h2>
+
+                    <p>
+                        Personnalise ton espace Plantéa Collège.
+                    </p>
+
+                </div>
+
+                <button
+                    id="closeProfileButton"
+                    class="profile-close-button"
+                    type="button"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div class="profile-avatar">
+                👤
+            </div>
+
+
+            <div class="profile-form">
+
+                <div class="profile-field">
+
+                    <label for="profileName">
+                        Prénom
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profileName"
+                        placeholder="Ex : Gabin"
+                    >
+
+                </div>
+
+
+                <div class="profile-field">
+
+                    <label for="profileClass">
+                        Classe
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profileClass"
+                        placeholder="Ex : 4ème B"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    onclick="closeProfile()"
+                >
+                    Annuler
+                </button>
+
+                <button
+                    id="saveProfileButton"
+                    class="primary-button"
+                    type="button"
+                >
+                    Enregistrer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
